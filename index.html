@@ -2529,6 +2529,69 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 else{boot();setTimeout(afterLoad,180)}
 })();
 
+/* 雷达图：手机端点击支持（原生只绑了 mouseenter，触屏点不到） */
+(function(){
+  function patch(){
+    var g=document.getElementById('radarNodes'), tip=document.getElementById('radarTip'), dims=window.__DIMS__;
+    if(!g||!tip||!dims||!dims.length) return false;
+    var lbls=[].slice.call(g.querySelectorAll('.radar-lbl'));
+    var pts=[].slice.call(g.querySelectorAll('.radar-pt'));
+    if(!lbls.length) return false;
+    if(g.getAttribute('data-touch')==='1') return true;
+    g.setAttribute('data-touch','1');
+    function act(i){
+      lbls.forEach(function(l){l.classList.remove('active')});
+      if(lbls[i]) lbls[i].classList.add('active');
+      tip.innerHTML='<b>'+dims[i].name+'（'+dims[i].score+'分）：</b>'+dims[i].tip;
+      try{ if(window.SoundFX&&SoundFX.tap) SoundFX.tap(540+i*50,0.03,0.02); }catch(e){}
+    }
+    dims.forEach(function(d,i){
+      var l=lbls[i]; if(!l) return;
+      try{
+        var bb=l.getBBox();
+        var r=document.createElementNS('http://www.w3.org/2000/svg','rect');
+        r.setAttribute('x',(bb.x-12).toFixed(1)); r.setAttribute('y',(bb.y-14).toFixed(1));
+        r.setAttribute('width',(bb.width+24).toFixed(1)); r.setAttribute('height',(bb.height+28).toFixed(1));
+        r.setAttribute('fill','transparent'); r.setAttribute('class','radar-hit');
+        r.setAttribute('style','cursor:pointer;pointer-events:all');
+        g.appendChild(r);
+        var fire=function(){ act(i); };
+        r.addEventListener('pointerdown',fire,{passive:true}); r.addEventListener('click',fire); r.addEventListener('mouseenter',fire);
+        if(pts[i]){ pts[i].addEventListener('pointerdown',fire,{passive:true}); pts[i].addEventListener('click',fire); }
+        l.addEventListener('pointerdown',fire,{passive:true}); l.addEventListener('click',fire);
+      }catch(err){}
+    });
+    return true;
+  }
+  if(!patch()){ document.addEventListener('DOMContentLoaded',patch); setTimeout(patch,300); }
+})();
+
+/* 技能标签 × 案例高亮：配置刷新会重建标签节点，原监听会丢，改用事件委托 */
+(function(){
+  var wrap=document.getElementById('skillTags');
+  if(!wrap||wrap.getAttribute('data-dele')==='1') return;
+  wrap.setAttribute('data-dele','1');
+  function keys(tg){return (tg.getAttribute('data-link')||'').split(',').filter(Boolean)}
+  function apply(tg){
+    keys(tg).forEach(function(k){var c=document.querySelector('.glass-card[data-key="'+k+'"]'); if(c)c.classList.add('linked-card')});
+    if(tg.textContent.indexOf('团长')>-1){var a=document.querySelectorAll('.tl')[1]; if(a)a.classList.add('linked-card')}
+    if(tg.textContent.indexOf('零预算')>-1){var b=document.querySelectorAll('.tl')[2]; if(b)b.classList.add('linked-card')}
+    try{ if(window.SoundFX&&SoundFX.pop) SoundFX.pop() }catch(e){}
+  }
+  function clear(){
+    document.querySelectorAll('.linked-card').forEach(function(x){x.classList.remove('linked-card')});
+    [].forEach.call(wrap.querySelectorAll('.tag'),function(t){t.classList.remove('tag-on')});
+  }
+  function tagOf(e){var t=e.target; return t&&t.closest?t.closest('.tag'):null}
+  wrap.addEventListener('mouseover',function(e){var tg=tagOf(e); if(!tg||!wrap.contains(tg))return; clear(); apply(tg)});
+  wrap.addEventListener('mouseout',function(e){var tg=tagOf(e); if(!tg)return; var to=e.relatedTarget;
+    if(to&&tg.contains(to))return;
+    setTimeout(function(){ if(!wrap.querySelector('.tag:hover')) clear(); },140)});
+  wrap.addEventListener('click',function(e){var tg=tagOf(e); if(!tg||!wrap.contains(tg))return;
+    var on=tg.classList.contains('tag-on'); clear(); if(!on){tg.classList.add('tag-on'); apply(tg)}});
+  document.addEventListener('click',function(e){ if(!wrap.contains(e.target)) clear(); });
+})();
+
 </script>
 </body>
 </html>
