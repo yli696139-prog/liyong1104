@@ -6,6 +6,10 @@
 <title>HI，我是李勇 · 互动简历</title>
 <script id="siteCfgBoot" data-site-cfg="1">
 /* ===== 站点配置引导：本机修改优先，其次内置内容，最后原样 ===== */
+try{
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(!location.hash)window.scrollTo(0,0);
+}catch(e){}
 window.__CFG__=(function(){
   try{
     var raw=localStorage.getItem('lySiteV1');
@@ -77,7 +81,7 @@ window.__C__=function(path,fallback){
   }
 
   html.theme-platinum,body.theme-platinum{
-    --bg:#FAFBFD;
+    --bg:#F5F7FB;
     --bg-elev:#FFFFFF;
     --surface:#FFFFFF;
     --surface-2:#F3F5F9;
@@ -148,11 +152,16 @@ window.__C__=function(path,fallback){
     transition:opacity .4s ease,transform .25s ease-out;
   }
   .bokeh,.twinkle{display:none!important}
+  html.theme-platinum body{
+    background:linear-gradient(155deg,#FBF8F4 0%,#F4F6FA 48%,#E9EFF8 100%);
+    background-attachment:fixed;
+  }
   body.theme-platinum .nebula{
     background:
-      radial-gradient(52% 46% at 88% 14%,rgba(255,196,158,.24),transparent 68%),
-      radial-gradient(50% 48% at 70% 24%,rgba(190,214,248,.28),transparent 70%),
-      radial-gradient(44% 36% at 14% 72%,rgba(215,226,244,.22),transparent 72%);
+      radial-gradient(58% 52% at 90% 10%,rgba(240,192,150,.38),transparent 68%),
+      radial-gradient(52% 48% at 72% 28%,rgba(186,214,250,.36),transparent 70%),
+      radial-gradient(48% 42% at 10% 82%,rgba(228,205,188,.28),transparent 72%),
+      radial-gradient(46% 38% at 18% 14%,rgba(208,224,248,.26),transparent 70%);
   }
   body.theme-platinum #stars,body.theme-platinum #meteors{opacity:0!important}
 
@@ -173,7 +182,7 @@ window.__C__=function(path,fallback){
                transform .16s var(--ease-spring),box-shadow .24s ease;
     box-shadow:0 0 0 1px rgba(255,255,255,.18);
   }
-  body:hover #optCursor{opacity:.72}
+  body:hover #optCursor{opacity:0}
   #optCursor.pill{
     opacity:1;width:auto;height:30px;padding:0 13px;
     background:rgba(16,20,30,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
@@ -335,10 +344,10 @@ window.__C__=function(path,fallback){
   .keynote-portrait{display:none}
   html.theme-platinum .keynote-portrait{
     display:flex;align-items:center;justify-content:center;overflow:hidden;
-    position:absolute;top:116px;bottom:164px;right:0;width:clamp(300px,31vw,380px);z-index:1;
-    border-radius:20px;background:#07080B;pointer-events:none;
-    box-shadow:0 30px 70px rgba(15,19,26,.18),0 6px 18px rgba(15,19,26,.10);
-    border:1px solid rgba(15,19,26,.08);
+    position:absolute;top:114px;bottom:162px;right:0;width:clamp(300px,31vw,380px);z-index:1;
+    border-radius:26px;background:linear-gradient(160deg,#12151C 0%,#07080B 100%);pointer-events:none;
+    box-shadow:0 32px 72px rgba(15,23,42,.16),0 0 0 6px rgba(255,255,255,.78),0 0 0 7px rgba(15,23,42,.07);
+    border:1px solid rgba(255,255,255,.12);
   }
   html.theme-platinum .keynote-portrait::before{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
@@ -354,6 +363,7 @@ window.__C__=function(path,fallback){
     align-items:center;flex:1;padding:12px 0 18px;
   }
   .hero-copy{max-width:520px;min-width:0}
+  .pitch .d-br{display:inline}
   .eyebrow,.hi,.summary{display:none}
   .name{
     font-family:"Noto Sans SC",-apple-system,"PingFang SC","SF Pro Display",sans-serif;font-weight:700;
@@ -363,14 +373,18 @@ window.__C__=function(path,fallback){
     margin:0 0 12px;display:block;
   }
   html.theme-platinum .name{
-    background:none;-webkit-text-fill-color:var(--ink);color:var(--ink);
+    background:linear-gradient(180deg,#0E1218 16%,#3E4656 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
   }
   .hero-tagline{
     font-family:"Noto Sans SC",-apple-system,"PingFang SC",sans-serif;
     font-size:clamp(22px,2.2vw,31px);font-weight:500;letter-spacing:.05em;
     color:#C4A685;margin-bottom:18px;
   }
-  html.theme-platinum .hero-tagline{color:#9E6A3A}
+  html.theme-platinum .hero-tagline{
+    background:linear-gradient(90deg,#9A5B28 0%,#C68B55 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  }
   .pitch{
     font-size:clamp(14px,1.12vw,16px);line-height:1.88;letter-spacing:.01em;
     color:rgba(218,222,230,.80);max-width:30em;font-weight:400;
@@ -450,8 +464,9 @@ window.__C__=function(path,fallback){
     transition:opacity .28s ease;
   }
   html.theme-platinum .stat{
-    background:#FFFFFF;border-color:rgba(15,19,26,.09);
-    box-shadow:0 8px 24px rgba(15,19,26,.05);
+    background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(241,244,250,.82) 100%);
+    border-color:rgba(15,23,42,.08);
+    box-shadow:inset 0 1px 0 #FFFFFF,0 10px 26px rgba(15,23,42,.06);
   }
   .stat:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 38px rgba(0,0,0,.44)}
   .stat:hover::before{opacity:1}
@@ -994,11 +1009,14 @@ window.__C__=function(path,fallback){
         linear-gradient(180deg,rgba(7,8,11,.24) 0%,transparent 16%,transparent 72%,var(--bg) 100%);
     }
     html.theme-platinum .keynote-portrait{
-      top:auto;bottom:auto;right:auto;width:calc(100% - 8px);height:280px;
-      margin:8px auto -6px;border-radius:18px;background:#07080B;
+      position:relative;z-index:0;top:auto;bottom:auto;right:auto;
+      width:100%;height:300px;margin:2px auto 6px;border-radius:22px;
+      background:linear-gradient(160deg,#12151C 0%,#07080B 100%);
+      box-shadow:0 22px 46px rgba(15,23,42,.14),0 0 0 5px rgba(255,255,255,.80),0 0 0 6px rgba(15,23,42,.07);
+      border:1px solid rgba(255,255,255,.10);
     }
     html.theme-platinum .keynote-portrait img{
-      width:auto;max-width:100%;height:100%;object-fit:contain;object-position:center top;
+      width:100%;height:100%;object-fit:cover;object-position:center 14%;
       -webkit-mask-image:none;mask-image:none;
     }
     .hero-grid{padding:0}
@@ -1008,6 +1026,7 @@ window.__C__=function(path,fallback){
     .hero-cta{margin-top:18px;gap:10px}
     .foot-keys{display:none!important}
     .pitch{max-width:none;font-size:14.5px;line-height:1.75}
+    .pitch .d-br{display:none}
     .hero-meta-bar{padding:16px 0 18px;margin-bottom:20px}
     .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .stat{padding:16px 12px 14px}
@@ -1066,21 +1085,92 @@ window.__C__=function(path,fallback){
     .roi-ctrl,.roi-out{grid-template-columns:1fr}
 
     .m-nav{
-      position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);
-      z-index:26;display:flex;align-items:center;gap:2px;padding:5px 6px;border-radius:var(--r-pill);
-      background:var(--glass-bg);border:1px solid var(--glass-border);
-      backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
-      box-shadow:var(--glass-rim);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;
+      position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);
+      z-index:26;display:flex;align-items:center;gap:0;padding:5px;border-radius:999px;
+      background:rgba(16,18,24,.58);border:1px solid rgba(255,255,255,.18);
+      backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.05),0 14px 36px rgba(0,0,0,.42);
+      width:min(calc(100vw - 24px),368px);overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none;
+      transition:transform .28s var(--ease-apple),box-shadow .28s ease,opacity .25s ease;
     }
-    .m-nav::-webkit-scrollbar{display:none}
+    html.theme-platinum .m-nav{
+      background:rgba(255,255,255,.68);border-color:rgba(15,23,42,.10);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 14px 34px rgba(15,23,42,.14);
+    }
+    .m-nav.is-lens{transform:translateX(-50%) scale(1.03)}
+    .m-nav .m-lens{
+      position:absolute;top:4px;left:5px;height:calc(100% - 8px);width:54px;border-radius:999px;
+      pointer-events:none;z-index:1;opacity:1;
+      background:rgba(255,255,255,.13);
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 4px 12px rgba(0,0,0,.18);
+      transform-origin:center center;
+      transition:transform .38s var(--ease-apple),width .32s var(--ease-apple),height .32s var(--ease-apple),top .32s var(--ease-apple),border-radius .32s ease,background .24s ease,box-shadow .28s ease;
+      will-change:transform,width;
+    }
+    html.theme-platinum .m-nav .m-lens{
+      background:rgba(15,23,42,.08);border-color:rgba(15,23,42,.08);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 3px 10px rgba(15,23,42,.08);
+    }
+    /* Liquid Glass refractive magnifying droplet on press-hold / drag (IMG_9227.png) */
+    .m-nav.is-lens .m-lens{
+      z-index:4;top:-8px;height:calc(100% + 16px);
+      background:radial-gradient(120% 100% at 50% 12%,rgba(255,255,255,.32) 0%,rgba(255,255,255,.08) 46%,rgba(120,196,255,.14) 100%);
+      backdrop-filter:blur(1.5px) brightness(1.16) saturate(210%) contrast(1.06);
+      -webkit-backdrop-filter:blur(1.5px) brightness(1.16) saturate(210%) contrast(1.06);
+      border:1px solid rgba(255,255,255,.52);
+      box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.78),
+        inset 0 -3px 8px rgba(84,178,255,.34),
+        inset 2px 0 6px rgba(255,190,140,.22),
+        inset -2px 0 6px rgba(110,220,255,.28),
+        0 14px 32px rgba(0,0,0,.34),
+        0 0 0 0.5px rgba(255,255,255,.25);
+      transition:height .24s var(--ease-bounce),top .24s var(--ease-bounce),background .2s ease,box-shadow .22s ease;
+    }
+    html.theme-platinum .m-nav.is-lens .m-lens{
+      background:radial-gradient(120% 100% at 50% 12%,rgba(255,255,255,.72) 0%,rgba(255,255,255,.22) 48%,rgba(130,196,255,.24) 100%);
+      border-color:rgba(255,255,255,.92);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.98),
+        inset 0 -3px 8px rgba(56,152,255,.30),
+        inset 2px 0 6px rgba(255,168,120,.22),
+        inset -2px 0 6px rgba(80,210,255,.28),
+        0 14px 30px rgba(15,23,42,.20),
+        0 0 0 1px rgba(15,23,42,.08);
+    }
+    .m-nav .m-lens-rim{
+      position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;
+      background:conic-gradient(from 140deg,rgba(120,225,255,.85),rgba(255,255,255,.95),rgba(255,196,150,.75),rgba(135,175,255,.85),rgba(120,225,255,.85));
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;
+      transition:opacity .2s ease;
+    }
+    .m-nav.is-lens .m-lens-rim{opacity:.9}
+    .m-nav .m-lens-label{
+      position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+      font-size:15px;font-weight:700;letter-spacing:.03em;color:#FFFFFF;opacity:0;
+      text-shadow:0 2px 10px rgba(0,0,0,.38);transform:scale(.82);
+      transition:opacity .16s ease,transform .22s var(--ease-bounce);
+    }
+    html.theme-platinum .m-nav .m-lens-label{color:#0F131A;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+    .m-nav.is-lens .m-lens-label{opacity:1;transform:scale(1)}
     .m-nav a,.m-nav button{
-      flex:0 0 auto;border:0;background:transparent;color:var(--muted);text-decoration:none;
-      font-size:12px;font-weight:500;padding:7px 10px;border-radius:var(--r-pill);
-      white-space:nowrap;cursor:pointer;outline:none;transition:background .2s,color .2s,transform .15s;
+      position:relative;z-index:2;flex:1 1 0;min-width:0;border:0;background:transparent;
+      color:rgba(215,222,232,.72);text-decoration:none;text-align:center;
+      font-size:12px;font-weight:500;padding:9px 2px;border-radius:999px;
+      white-space:nowrap;cursor:pointer;outline:none;
+      -webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none;
+      transition:color .2s ease,opacity .18s ease,transform .2s var(--ease-apple);
     }
-    .m-nav a.active{background:var(--accent-soft);color:var(--ink);font-weight:600}
-    .m-nav button{color:var(--accent2);font-weight:600}
-    .m-nav a:active,.m-nav button:active{transform:scale(.94)}
+    html.theme-platinum .m-nav a,html.theme-platinum .m-nav button{color:rgba(15,23,42,.58)}
+    .m-nav a.active{background:transparent;color:#FFFFFF;font-weight:600}
+    html.theme-platinum .m-nav a.active{color:#0F131A}
+    .m-nav button{color:#D4A576;font-weight:600}
+    html.theme-platinum .m-nav button{color:#B36426}
+    .m-nav.is-lens .is-under{opacity:.14;transform:scale(.92)}
+    .m-nav.is-lens a:not(.is-under),.m-nav.is-lens button:not(.is-under){opacity:.62}
+    .m-nav a:active,.m-nav button:active{transform:scale(.95)}
     .m-nav button:focus-visible,.m-nav a:focus-visible{box-shadow:0 0 0 2px var(--accent-soft)}
     body.modal-open .m-nav,body.holo-open .m-nav,body.cmd-open .m-nav,body.ed-open .m-nav{opacity:0;pointer-events:none}
 
@@ -1182,7 +1272,7 @@ window.__C__=function(path,fallback){
         <div class="hi">HI，我是</div>
         <h1 class="name">李勇</h1>
         <div class="hero-tagline">零预算增长操盘手</div>
-        <p class="pitch">从 0 到 1 开辟下沉市场，以零预算打通线下异业生态，<br>驱动区域订单与标杆团长规模增长。</p>
+        <p class="pitch">从 0 到 1 开辟下沉市场，以零预算打通线下异业生态，<br class="d-br">驱动区域订单与标杆团长规模增长。</p>
         <div class="hero-cta">
           <a href="#works" class="btn-primary">查看代表案例</a>
           <button type="button" class="btn-ghost" id="heroCardBtn">个人名片 ↗</button>
@@ -1522,12 +1612,13 @@ window.__C__=function(path,fallback){
 
 <div id="zoom"><img alt=""><div class="zcap"></div></div>
 <nav class="m-nav" id="mNav" aria-label="移动端导航">
-  <a href="#stats">战绩</a>
-  <a href="#works">案例</a>
-  <a href="#timeline">高光</a>
-  <a href="#method">方法</a>
-  <a href="#contact">联系</a>
-  <button type="button" id="mCmdBtn">问答</button>
+  <span class="m-lens" id="mNavLens" aria-hidden="true"><span class="m-lens-rim"></span><span class="m-lens-label" id="mNavLensLabel">战绩</span></span>
+  <a href="#stats" class="active" draggable="false">战绩</a>
+  <a href="#works" draggable="false">案例</a>
+  <a href="#timeline" draggable="false">高光</a>
+  <a href="#method" draggable="false">方法</a>
+  <a href="#contact" draggable="false">联系</a>
+  <button type="button" id="mCmdBtn" draggable="false">问答</button>
 </nav>
 <button id="toTop" aria-label="返回顶部">↑</button>
 <div id="toast"></div>
@@ -2413,6 +2504,19 @@ if(window.__CFG__&&window.__CFG__.CASES){
   document.querySelectorAll('.rise').forEach(function(el,i){
     setTimeout(function(){el.classList.add('in');},reduced?0:i*45);
   });
+  if(!location.hash){
+    var touched=false;
+    var mark=function(){touched=true;};
+    addEventListener('wheel',mark,{once:true,passive:true});
+    addEventListener('touchstart',mark,{once:true,passive:true});
+    addEventListener('keydown',mark,{once:true,passive:true});
+    addEventListener('load',function(){
+      if(!touched&&!location.hash){
+        window.scrollTo({top:0,behavior:'instant'});
+        setTimeout(function(){if(!touched&&!location.hash)window.scrollTo(0,0);},120);
+      }
+    },{once:true});
+  }
 })();
 
 /* ---------- 9. 导航滚动高亮 + 流体滑动胶囊 ---------- */
@@ -2481,6 +2585,134 @@ if(window.__CFG__&&window.__CFG__.CASES){
   setTimeout(onScroll,120);
 })();
 
+/* ---------- 9b. 移动端 Liquid Glass 长按折射放大滑块（参考支付宝 / iOS 26） ---------- */
+(function(){
+  var nav=document.getElementById('mNav');
+  var lens=document.getElementById('mNavLens');
+  var lbl=document.getElementById('mNavLensLabel');
+  if(!nav||!lens)return;
+  var items=[].slice.call(nav.querySelectorAll('a,button'));
+  if(!items.length)return;
+
+  var active=false,holdTimer=null,pid=null;
+  var startX=0,lastX=0,lastT=0,vx=0,curIdx=0,suppressClick=false;
+
+  function isShown(){return getComputedStyle(nav).display!=='none';}
+  function syncIdle(){
+    if(active||!isShown())return;
+    var act=nav.querySelector('a.active')||items[0];
+    var idx=Math.max(0,items.indexOf(act));
+    curIdx=idx;
+    lens.style.width=act.offsetWidth+'px';
+    lens.style.transform='translate3d('+(act.offsetLeft-5)+'px,0,0)';
+    if(lbl)lbl.textContent=act.textContent.trim();
+  }
+  function setUnder(idx){
+    items.forEach(function(el,i){el.classList.toggle('is-under',i===idx);});
+    if(lbl)lbl.textContent=items[idx].textContent.trim();
+    if(idx!==curIdx){
+      curIdx=idx;
+      if(window.SoundFX&&SoundFX.tap)SoundFX.tap(690+idx*18,0.022,0.014);
+      if(navigator.vibrate)try{navigator.vibrate(6);}catch(_){}
+    }
+  }
+  function updateAtClientX(cx,velX){
+    var r=nav.getBoundingClientRect();
+    var pad=5;
+    var rel=Math.max(pad,Math.min(r.width-pad,cx-r.left));
+    var best=0,bestD=1e9;
+    items.forEach(function(el,i){
+      var d=Math.abs(rel-(el.offsetLeft+el.offsetWidth/2));
+      if(d<bestD){bestD=d;best=i;}
+    });
+    setUnder(best);
+    var targetW=Math.max(items[best].offsetWidth+16,66);
+    var targetX=Math.max(-6,Math.min(r.width-targetW+6,rel-targetW/2))-5;
+    var stretch=Math.min(0.16,Math.abs(velX)*0.12);
+    var tilt=Math.max(-6,Math.min(6,-velX*3.2));
+    lens.style.width=targetW+'px';
+    lens.style.transform='translate3d('+targetX.toFixed(1)+'px,0,0) scale('+(1+stretch).toFixed(3)+','+(1-stretch*0.45).toFixed(3)+') skewX('+tilt.toFixed(1)+'deg)';
+  }
+  function activateLens(cx){
+    if(active)return;
+    active=true;
+    nav.classList.add('is-lens');
+    updateAtClientX(cx,0);
+    if(window.SoundFX&&SoundFX.tap)SoundFX.tap(520,0.03,0.02);
+    if(navigator.vibrate)try{navigator.vibrate(10);}catch(_){}
+  }
+  function releaseLens(commit){
+    clearTimeout(holdTimer);holdTimer=null;
+    if(!active){pid=null;return;}
+    var targetEl=items[curIdx];
+    active=false;pid=null;
+    nav.classList.remove('is-lens');
+    items.forEach(function(el){el.classList.remove('is-under');});
+    if(commit&&targetEl){
+      suppressClick=true;
+      setTimeout(function(){suppressClick=false;},280);
+      var href=targetEl.getAttribute('href');
+      if(href&&href.charAt(0)==='#'){
+        items.forEach(function(el){if(el.tagName==='A')el.classList.toggle('active',el===targetEl);});
+        var sec=document.getElementById(href.slice(1));
+        if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+      }else{
+        targetEl.click();
+      }
+      if(window.SoundFX&&SoundFX.pop)SoundFX.pop();
+    }
+    requestAnimationFrame(syncIdle);
+  }
+
+  nav.addEventListener('dragstart',function(e){e.preventDefault();});
+  nav.addEventListener('contextmenu',function(e){e.preventDefault();});
+  nav.addEventListener('pointerdown',function(e){
+    if(e.button>0)return;
+    pid=e.pointerId;startX=lastX=e.clientX;lastT=Date.now();vx=0;
+    clearTimeout(holdTimer);
+    holdTimer=setTimeout(function(){
+      if(pid===null)return;
+      try{nav.setPointerCapture(pid);}catch(_){}
+      activateLens(lastX);
+    },110);
+  });
+  nav.addEventListener('pointermove',function(e){
+    if(pid===null||e.pointerId!==pid)return;
+    var dx=e.clientX-startX;
+    var now=Date.now(),dt=Math.max(1,now-lastT);
+    vx=(e.clientX-lastX)/dt;lastX=e.clientX;lastT=now;
+    if(!active&&Math.abs(dx)>6){
+      clearTimeout(holdTimer);
+      try{nav.setPointerCapture(pid);}catch(_){}
+      activateLens(e.clientX);
+    }
+    if(active){
+      e.preventDefault();
+      updateAtClientX(e.clientX,vx);
+    }
+  },{passive:false});
+  nav.addEventListener('pointerup',function(e){
+    if(pid===null||e.pointerId!==pid)return;
+    releaseLens(active);
+  });
+  nav.addEventListener('pointercancel',function(){releaseLens(false);});
+  nav.addEventListener('click',function(e){
+    if(suppressClick){e.preventDefault();e.stopPropagation();return;}
+    var el=e.target.closest&&e.target.closest('a,button');
+    if(el&&el.tagName==='A'){
+      items.forEach(function(x){if(x.tagName==='A')x.classList.toggle('active',x===el);});
+      setTimeout(syncIdle,20);
+    }
+  },true);
+
+  var obs=new MutationObserver(function(){if(!active)syncIdle();});
+  items.forEach(function(el){obs.observe(el,{attributes:true,attributeFilter:['class']});});
+  addEventListener('resize',syncIdle);
+  addEventListener('scroll',function(){if(!active)syncIdle();},{passive:true});
+  setTimeout(syncIdle,60);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncIdle);
+})();
+
 /* ---------- 打印 / 保存 PDF ---------- */
 (function(){var b=document.getElementById('printBtn');if(b)b.addEventListener('click',function(){SoundFX.chime();window.print()});})();
 </script>
@@ -2489,7 +2721,7 @@ window.__fmtBrand=function(v){return String(v||'LIYONG').replace(/\s*[·|]\s*202
 window.__fmtHeroPitch=function(v){
   var s=String(v||'');
   if(!s||s.indexOf('用极低成本甚至')>-1||s.indexOf('打通线下异业生态')>-1){
-    return '从 0 到 1 开辟下沉市场，以零预算打通线下异业生态，<br>驱动区域订单与标杆团长规模增长。';
+    return '从 0 到 1 开辟下沉市场，以零预算打通线下异业生态，<br class="d-br">驱动区域订单与标杆团长规模增长。';
   }
   return s;
 };
@@ -2528,6 +2760,7 @@ window.__fmtStatDesc=function(v){
         }
         var cls=n.getAttribute('class')||'';
         [].slice.call(n.attributes).forEach(function(at){n.removeAttribute(at.name)});
+        if(tag==='BR'&&cls&&cls.indexOf('d-br')>-1){n.setAttribute('class','d-br');}
         if(tag==='SPAN'&&cls){
           var ok=cls.split(/\s+/).filter(function(c){return allowCls[c]}).join(' ');
           if(ok)n.setAttribute('class',ok);
@@ -2992,7 +3225,7 @@ var CSS=''
 +'#edPanel .ibar button{padding:3px 8px;font-size:11px}'
 +'#toTop{bottom:86px!important}'
 +'@media (max-width:900px){#toTop{right:14px!important;bottom:calc(130px + env(safe-area-inset-bottom))!important}'
-+'#edFab{right:14px!important;bottom:calc(74px + env(safe-area-inset-bottom))!important;width:44px!important;height:44px!important;font-size:17px!important}}'
++'#edFab{right:14px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important;width:36px!important;height:36px!important;font-size:14px!important}}'
 +'#edToast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:100000;opacity:0;'
 +'background:#12131a;color:#fff;border:1px solid rgba(255,255,255,.14);padding:10px 16px;border-radius:10px;font-size:13px;'
 +'pointer-events:none;transition:.3s;box-shadow:0 14px 40px rgba(0,0,0,.5)}'
@@ -3223,6 +3456,7 @@ function applyCfg(CFG){
         }
         var cls=n.getAttribute('class')||'';
         [].slice.call(n.attributes).forEach(function(at){n.removeAttribute(at.name)});
+        if(tag==='BR'&&cls&&cls.indexOf('d-br')>-1){n.setAttribute('class','d-br');}
         if(tag==='SPAN'&&cls){
           var ok=cls.split(/\s+/).filter(function(c){return allowCls[c]}).join(' ');
           if(ok)n.setAttribute('class',ok);
@@ -3610,6 +3844,7 @@ function safeHtml(s){
         }
         var cls=n.getAttribute('class')||'';
         [].slice.call(n.attributes).forEach(function(at){n.removeAttribute(at.name)});
+        if(tag==='BR'&&cls&&cls.indexOf('d-br')>-1){n.setAttribute('class','d-br');}
         if(tag==='SPAN'&&cls){
           var ok=cls.split(/\s+/).filter(function(c){return allowCls[c]}).join(' ');
           if(ok)n.setAttribute('class',ok);
@@ -4221,7 +4456,9 @@ window.__LY_EXT__={enterEdit:enterEdit,exitEdit:exitEdit,renderAll:renderAll,hyd
     updateMeta();
     if(isMobile()&&viewMode==='deck'){
       var c=cards()[activeIdx];
-      if(c)c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+      if(c&&grid){
+        grid.scrollTo({left:Math.max(0,c.offsetLeft-(grid.clientWidth-c.offsetWidth)/2),behavior:'smooth'});
+      }
       return;
     }
     startLoop();
