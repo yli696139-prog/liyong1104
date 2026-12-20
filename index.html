@@ -8,7 +8,10 @@
 /* ===== 站点配置引导：本机修改优先，其次内置内容，最后原样 ===== */
 try{
   if('scrollRestoration' in history)history.scrollRestoration='manual';
-  if(!location.hash)window.scrollTo(0,0);
+  if(location.hash&&/^#(stats|works|timeline|method|contact)$/.test(location.hash)){
+    history.replaceState(null,'',location.pathname+location.search);
+  }
+  window.scrollTo(0,0);
 }catch(e){}
 window.__CFG__=(function(){
   try{
@@ -2504,19 +2507,27 @@ if(window.__CFG__&&window.__CFG__.CASES){
   document.querySelectorAll('.rise').forEach(function(el,i){
     setTimeout(function(){el.classList.add('in');},reduced?0:i*45);
   });
-  if(!location.hash){
-    var touched=false;
-    var mark=function(){touched=true;};
-    addEventListener('wheel',mark,{once:true,passive:true});
-    addEventListener('touchstart',mark,{once:true,passive:true});
-    addEventListener('keydown',mark,{once:true,passive:true});
-    addEventListener('load',function(){
-      if(!touched&&!location.hash){
-        window.scrollTo({top:0,behavior:'instant'});
-        setTimeout(function(){if(!touched&&!location.hash)window.scrollTo(0,0);},120);
+  var touched=false;
+  var mark=function(){touched=true;};
+  addEventListener('wheel',mark,{once:true,passive:true});
+  addEventListener('touchstart',mark,{once:true,passive:true});
+  addEventListener('pointerdown',mark,{once:true,passive:true});
+  addEventListener('keydown',mark,{once:true,passive:true});
+  function goHomeTop(){
+    if(touched)return;
+    try{
+      if(location.hash&&/^#(stats|works|timeline|method|contact)$/.test(location.hash)){
+        history.replaceState(null,'',location.pathname+location.search);
       }
-    },{once:true});
+      window.scrollTo({top:0,behavior:'instant'});
+      document.documentElement.scrollTop=0;
+      document.body.scrollTop=0;
+    }catch(e){window.scrollTo(0,0);}
   }
+  goHomeTop();
+  addEventListener('DOMContentLoaded',goHomeTop,{once:true});
+  addEventListener('load',function(){goHomeTop();setTimeout(goHomeTop,80);setTimeout(goHomeTop,260);},{once:true});
+  addEventListener('pageshow',function(ev){if(ev.persisted||!touched){touched=false;goHomeTop();}});
 })();
 
 /* ---------- 9. 导航滚动高亮 + 流体滑动胶囊 ---------- */
@@ -2573,11 +2584,28 @@ if(window.__CFG__&&window.__CFG__.CASES){
     setActive(cur);
   }
   links.concat(mLinks).forEach(function(a){
-    a.addEventListener('click',function(){
-      var id=a.getAttribute('href').slice(1);
+    a.addEventListener('click',function(e){
+      var href=a.getAttribute('href')||'';
+      if(href.charAt(0)!=='#')return;
+      e.preventDefault();
+      var id=href.slice(1);
+      var sec=document.getElementById(id);
       lockedId=id;lockUntil=Date.now()+750;
       setActive(id);
+      if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+      if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
     });
+  });
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a||a.closest('.nav-wrap,#mNav'))return;
+    var href=a.getAttribute('href')||'';
+    if(href.length<2)return;
+    var sec=document.getElementById(href.slice(1));
+    if(!sec)return;
+    e.preventDefault();
+    sec.scrollIntoView({behavior:'smooth',block:'start'});
+    if(location.hash&&history.replaceState)history.replaceState(null,'',location.pathname+location.search);
   });
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',function(){requestAnimationFrame(onScroll);});
