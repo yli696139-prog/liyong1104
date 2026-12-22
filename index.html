@@ -1282,6 +1282,175 @@ window.__C__=function(path,fallback){
     }
   }
 
+
+  /* =====================================================================
+     Desktop iOS 26 Liquid Glass Refractive Droplet Transitions (1:1 photo-1.png)
+     ===================================================================== */
+  .d-lens-rim{
+    position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;
+    background:conic-gradient(from var(--la,140deg),rgba(120,225,255,.88),rgba(255,255,255,.96),rgba(255,196,150,.76),rgba(135,175,255,.88),rgba(120,225,255,.88));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
+    transition:opacity .22s ease;
+  }
+  .d-lens-label{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:14.5px;font-weight:700;letter-spacing:.03em;color:#FFFFFF;opacity:0;white-space:nowrap;
+    text-shadow:0 2px 10px rgba(0,0,0,.42);transform:scale(.84);pointer-events:none;
+    transition:opacity .16s ease,transform .24s var(--ease-bounce);
+  }
+  .nav-wrap.is-d-lens .d-lens-rim,.seg-ctrl.is-d-lens .d-lens-rim{opacity:.92}
+  .nav-wrap.is-d-lens .d-lens-label,.seg-ctrl.is-d-lens .d-lens-label{opacity:1;transform:scale(1)}
+  .nav-wrap.is-d-lens a.is-under,.seg-ctrl.is-d-lens .seg-btn.is-under{opacity:.14!important;transform:scale(.92)}
+
+  .topbar:not(.scrolled) .nav-wrap.is-d-lens #navSlider{opacity:1!important}
+  .nav-wrap #navSlider{
+    transition:transform .34s var(--ease-apple),width .28s var(--ease-apple),height .26s var(--ease-bounce),margin-top .26s var(--ease-bounce),background .22s ease,box-shadow .26s ease,opacity .22s ease;
+  }
+  .nav-wrap.is-d-lens #navSlider{
+    z-index:4;height:44px!important;margin-top:-22px!important;
+    background:radial-gradient(120% 100% at 50% 12%,rgba(255,255,255,.32) 0%,rgba(255,255,255,.08) 46%,rgba(120,196,255,.15) 100%)!important;
+    backdrop-filter:blur(1.8px) brightness(1.16) saturate(210%) contrast(1.06);
+    -webkit-backdrop-filter:blur(1.8px) brightness(1.16) saturate(210%) contrast(1.06);
+    border-color:rgba(255,255,255,.54)!important;
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.78),
+      inset 0 -3px 8px rgba(84,178,255,.34),
+      inset 2px 0 6px rgba(255,190,140,.22),
+      inset -2px 0 6px rgba(110,220,255,.28),
+      0 14px 32px rgba(0,0,0,.38),
+      0 0 0 0.5px rgba(255,255,255,.25)!important;
+  }
+  html.theme-platinum .nav-wrap.is-d-lens #navSlider{
+    background:radial-gradient(120% 100% at 50% 12%,rgba(225,234,248,.34) 0%,rgba(190,204,228,.10) 46%,rgba(148,186,238,.16) 100%)!important;
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.78),
+      inset 0 -3px 8px rgba(132,178,240,.30),
+      inset 2px 0 6px rgba(216,199,178,.22),
+      inset -2px 0 6px rgba(140,206,245,.26),
+      0 14px 32px rgba(0,0,0,.42),
+      0 0 0 0.5px rgba(255,255,255,.24)!important;
+  }
+
+  .seg-ctrl{overflow:visible}
+  .seg-ctrl .seg-slider{
+    transition:transform .36s var(--ease-bounce),width .32s var(--ease-apple),height .26s var(--ease-bounce),top .26s var(--ease-bounce),background .22s ease,box-shadow .26s ease;
+  }
+  .seg-ctrl.is-d-lens .seg-slider{
+    z-index:4;top:-6px;height:calc(100% + 12px);
+    background:radial-gradient(120% 100% at 50% 12%,rgba(255,255,255,.32) 0%,rgba(255,255,255,.08) 46%,rgba(120,196,255,.15) 100%)!important;
+    backdrop-filter:blur(1.8px) brightness(1.16) saturate(210%) contrast(1.06);
+    -webkit-backdrop-filter:blur(1.8px) brightness(1.16) saturate(210%) contrast(1.06);
+    border-color:rgba(255,255,255,.54)!important;
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.78),
+      inset 0 -3px 8px rgba(84,178,255,.34),
+      inset 2px 0 6px rgba(255,190,140,.22),
+      inset -2px 0 6px rgba(110,220,255,.28),
+      0 14px 32px rgba(0,0,0,.38),
+      0 0 0 0.5px rgba(255,255,255,.25)!important;
+  }
+  html.theme-platinum .seg-ctrl.is-d-lens .seg-slider{
+    background:radial-gradient(120% 100% at 50% 12%,rgba(225,234,248,.34) 0%,rgba(190,204,228,.10) 46%,rgba(148,186,238,.16) 100%)!important;
+    box-shadow:
+      inset 0 2px 3px rgba(255,255,255,.78),
+      inset 0 -3px 8px rgba(132,178,240,.30),
+      inset 2px 0 6px rgba(216,199,178,.22),
+      inset -2px 0 6px rgba(140,206,245,.26),
+      0 14px 32px rgba(0,0,0,.42),
+      0 0 0 0.5px rgba(255,255,255,.24)!important;
+  }
+
+  @media (hover:hover) and (pointer:fine){
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#cmdClose,.flip-cue,.fb-row,.fb-pdf,.way,.cmd-top button){
+      position:relative;
+    }
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.way,#toTop,#edFab,.cmd-top button){
+      transition:transform .34s var(--ease-bounce),background .24s ease,border-color .24s ease,box-shadow .28s ease,opacity .24s ease,color .2s ease!important;
+    }
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.way,#toTop,#edFab,.cmd-top button)::before{
+      content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+      background:conic-gradient(from var(--la,140deg),rgba(120,225,255,.90),rgba(255,255,255,.96),rgba(255,196,150,.76),rgba(135,175,255,.90),rgba(120,225,255,.90));
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;
+      opacity:0;transition:opacity .22s ease;
+    }
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.way,#toTop,#edFab,.cmd-top button)::after{
+      content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+      background:radial-gradient(125% 110% at var(--gx,50%) var(--gy,14%),rgba(255,255,255,.24) 0%,transparent 48%,rgba(110,196,255,.15) 100%);
+      mix-blend-mode:screen;opacity:0;transition:opacity .22s ease;
+    }
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.cmd-top button):hover,
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.cmd-top button):focus-visible{
+      transform:translate3d(var(--ltx,0px),calc(var(--lty,0px) - 1px),0) scale(1.065)!important;
+      border-color:rgba(255,255,255,.52)!important;
+      box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.72),
+        inset 0 -3px 8px rgba(84,178,255,.32),
+        inset 2px 0 6px rgba(255,190,140,.20),
+        inset -2px 0 6px rgba(110,220,255,.26),
+        0 14px 32px rgba(0,0,0,.38),
+        0 0 0 0.5px rgba(255,255,255,.24)!important;
+    }
+    :where(.ctrl-btn,.btn-ghost,.tag,.r-pill,.cmd-q,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.cmd-top button):hover{
+      background:radial-gradient(120% 100% at var(--gx,50%) var(--gy,12%),rgba(255,255,255,.26) 0%,rgba(255,255,255,.07) 48%,rgba(120,196,255,.14) 100%)!important;
+      color:#FFFFFF!important;
+    }
+    html.theme-platinum :where(.ctrl-btn,.btn-ghost,.tag,.r-pill,.cmd-q,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.cmd-top button):hover{
+      background:radial-gradient(120% 100% at var(--gx,50%) var(--gy,12%),rgba(225,234,248,.28) 0%,rgba(190,204,228,.09) 48%,rgba(148,186,238,.16) 100%)!important;
+      box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.76),
+        inset 0 -3px 8px rgba(132,178,240,.30),
+        inset 2px 0 6px rgba(216,199,178,.22),
+        inset -2px 0 6px rgba(140,206,245,.26),
+        0 14px 32px rgba(0,0,0,.44),
+        0 0 0 0.5px rgba(255,255,255,.24)!important;
+    }
+    #toTop.show:hover,#edFab:hover{
+      opacity:1!important;
+      transform:translate3d(var(--ltx,0px),calc(var(--lty,0px) - 2px),0) scale(1.09)!important;
+      border-color:rgba(255,255,255,.52)!important;
+      background:radial-gradient(120% 100% at var(--gx,50%) var(--gy,12%),rgba(255,255,255,.28) 0%,rgba(255,255,255,.08) 48%,rgba(120,196,255,.16) 100%)!important;
+      box-shadow:
+        inset 0 2px 3px rgba(255,255,255,.74),
+        inset 0 -3px 8px rgba(84,178,255,.32),
+        inset 2px 0 6px rgba(255,190,140,.20),
+        inset -2px 0 6px rgba(110,220,255,.26),
+        0 14px 32px rgba(0,0,0,.42)!important;
+      color:#fff!important;
+    }
+    :where(.way,.fb-row):hover{
+      transform:translate3d(var(--ltx,0px),var(--lty,0px),0) scale(1.022)!important;
+      border-color:rgba(255,255,255,.46)!important;
+      box-shadow:
+        inset 0 1px 2px rgba(255,255,255,.42),
+        inset 0 -2px 6px rgba(84,178,255,.20),
+        inset 2px 0 5px rgba(255,190,140,.14),
+        inset -2px 0 5px rgba(110,220,255,.18),
+        0 14px 32px rgba(0,0,0,.38)!important;
+    }
+    :where(.way,.fb-row):hover::after{opacity:.42!important}
+    .deck-dot{transition:width .36s var(--ease-apple),background .25s ease,transform .28s var(--ease-bounce),box-shadow .24s ease}
+    .deck-dot:hover{
+      transform:scale(1.42);
+      box-shadow:0 0 0 2px rgba(255,255,255,.38),0 0 12px rgba(120,196,255,.55);
+      background:#E8F3FF;
+    }
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.way,#toTop.show,#edFab,.cmd-top button):hover::before,
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.way,#toTop.show,#edFab,.cmd-top button):focus-visible::before{opacity:.95}
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.way,#toTop.show,#edFab,.cmd-top button):hover::after,
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.way,#toTop.show,#edFab,.cmd-top button):focus-visible::after{opacity:1}
+
+    :where(.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-pdf,#toTop.show,#edFab,.cmd-top button):active{
+      transform:translate3d(var(--ltx,0px),var(--lty,0px),0) scale(.945)!important;
+      transition-duration:.12s!important;
+    }
+    :where(.way,.fb-row):active{
+      transform:translate3d(var(--ltx,0px),var(--lty,0px),0) scale(.98)!important;
+      transition-duration:.12s!important;
+    }
+  }
+
   @media (max-width:900px){
     .topbar{top:12px;width:calc(100% - 28px);height:44px;grid-template-columns:1fr auto;padding:0 10px 0 16px}
     .topbar.scrolled{top:8px}
@@ -1608,7 +1777,7 @@ window.__C__=function(path,fallback){
 <header class="topbar">
   <a class="brand" href="#heroStage" id="brandTop" title="回到顶部"><i></i>LIYONG</a>
   <nav class="nav-wrap" id="navWrap" aria-label="主导航">
-    <span id="navSlider"></span>
+    <span id="navSlider"><span class="d-lens-rim" aria-hidden="true"></span><span class="d-lens-label" id="navLensLabel" aria-hidden="true"></span></span>
     <a href="#stats" class="active">战绩</a>
     <a href="#works">案例</a>
     <a href="#timeline">高光</a>
@@ -1781,7 +1950,7 @@ window.__C__=function(path,fallback){
         <p class="sec-sub">从风情街实景改造、民宿 ROI 提案到零预算异业置换，点击居中卡片展开完整复盘与互动工具。</p>
       </div>
       <div class="seg-ctrl" id="viewSeg" role="tablist" aria-label="案例视图切换">
-        <span class="seg-slider" id="viewSlider"></span>
+        <span class="seg-slider" id="viewSlider"><span class="d-lens-rim" aria-hidden="true"></span><span class="d-lens-label" id="viewLensLabel" aria-hidden="true"></span></span>
         <button type="button" class="seg-btn active" data-view="deck" role="tab" aria-selected="true">扇形转盘</button>
         <button type="button" class="seg-btn" data-view="grid" role="tab" aria-selected="false">网格总览</button>
       </div>
@@ -2582,18 +2751,7 @@ window.__sayBubble = function(){};
 })();
 
 /* Contact copy delegated once in siteLiveExt */
-(function(){
-  if(matchMedia('(pointer:coarse)').matches)return;
-  document.querySelectorAll('.magnet').forEach(function(el){
-    el.addEventListener('mousemove',function(e){
-      var r=el.getBoundingClientRect();
-      var dx=(e.clientX-(r.left+r.width/2))*0.14;
-      var dy=(e.clientY-(r.top+r.height/2))*0.18;
-      el.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale(1.04)';
-    });
-    el.addEventListener('mouseleave',function(){el.style.transform='';});
-  });
-})();
+/* Magnet & Liquid Glass pointer tracking unified in Desktop Liquid Glass engine */
 
 /* ---------- 顶栏淡出 & 返回顶部 ---------- */
 (function(){var bar=document.querySelector('.topbar');if(!bar)return;function syncBar(){bar.classList.toggle('scrolled',scrollY>24)}addEventListener('scroll',syncBar,{passive:true});syncBar();})();
@@ -3091,6 +3249,7 @@ if(window.__CFG__&&window.__CFG__.CASES){
 
   function moveSlider(a){
     if(!a||!slider||!wrap||wrap.offsetParent===null)return;
+    if(wrap.classList.contains('is-d-lens'))return;
     slider.style.opacity='1';
     slider.style.width=a.offsetWidth+'px';
     slider.style.transform='translateX('+a.offsetLeft+'px)';
@@ -3293,6 +3452,117 @@ if(window.__CFG__&&window.__CFG__.CASES){
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(syncIdle);
 })();
 
+
+
+/* ---------- 9c. 桌面端 Liquid Glass 折射放大液态滑块 + 全站按钮流体高光 ---------- */
+(function(){
+  if(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)return;
+
+  function attachTrackLens(containerId,sliderId,labelId,itemSel,padLeft){
+    var box=document.getElementById(containerId);
+    var slider=document.getElementById(sliderId);
+    var lbl=document.getElementById(labelId);
+    if(!box||!slider)return;
+    var items=function(){return [].slice.call(box.querySelectorAll(itemSel));};
+    var active=false,lastX=0,lastT=0,vx=0,curIdx=-1;
+
+    function syncIdle(){
+      if(active)return;
+      var list=items();
+      var act=box.querySelector('.active')||list[0];
+      if(!act)return;
+      slider.style.width=act.offsetWidth+'px';
+      slider.style.transform='translateX('+(act.offsetLeft-(padLeft||0))+'px)';
+      if(lbl)lbl.textContent=act.textContent.trim();
+    }
+    function update(cx,velX){
+      var list=items();if(!list.length)return;
+      var r=box.getBoundingClientRect();
+      var rel=Math.max(4,Math.min(r.width-4,cx-r.left));
+      var best=0,bestD=1e9;
+      list.forEach(function(el,i){
+        var d=Math.abs(rel-(el.offsetLeft+el.offsetWidth/2));
+        if(d<bestD){bestD=d;best=i;}
+      });
+      var it=list[best];
+      list.forEach(function(el,i){el.classList.toggle('is-under',i===best);});
+      if(lbl)lbl.textContent=it.textContent.trim();
+      if(best!==curIdx){
+        if(curIdx!==-1&&window.SoundFX&&SoundFX.tap)SoundFX.tap(690+best*18,0.018,0.010);
+        curIdx=best;
+      }
+      var targetW=Math.max(it.offsetWidth+16,64);
+      var targetCenter=(it.offsetLeft+it.offsetWidth/2)*0.72+rel*0.28;
+      var targetX=Math.max(-6,Math.min(r.width-targetW+6,targetCenter-targetW/2))-(padLeft||0);
+      var stretch=Math.min(0.14,Math.abs(velX)*0.09);
+      var tilt=Math.max(-5,Math.min(5,-velX*2.6));
+      var la=(140+(rel/Math.max(1,r.width))*60).toFixed(1)+'deg';
+      slider.style.setProperty('--la',la);
+      slider.style.width=targetW+'px';
+      slider.style.transform='translate3d('+targetX.toFixed(1)+'px,0,0) scale('+(1+stretch).toFixed(3)+','+(1-stretch*0.35).toFixed(3)+') skewX('+tilt.toFixed(1)+'deg)';
+    }
+    box.addEventListener('pointerenter',function(e){
+      if(e.pointerType==='touch')return;
+      active=true;curIdx=-1;lastX=e.clientX;lastT=Date.now();vx=0;
+      box.classList.add('is-d-lens');
+      update(e.clientX,0);
+    });
+    box.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      if(!active){active=true;box.classList.add('is-d-lens');}
+      var now=Date.now(),dt=Math.max(1,now-lastT);
+      vx=(e.clientX-lastX)/dt;lastX=e.clientX;lastT=now;
+      update(e.clientX,vx);
+    });
+    box.addEventListener('pointerleave',function(){
+      active=false;curIdx=-1;
+      box.classList.remove('is-d-lens');
+      items().forEach(function(el){el.classList.remove('is-under');});
+      requestAnimationFrame(syncIdle);
+    });
+    box.addEventListener('click',function(e){
+      var it=e.target&&e.target.closest?e.target.closest(itemSel):null;
+      if(it&&lbl)lbl.textContent=it.textContent.trim();
+      setTimeout(function(){if(active)update(lastX,0);else syncIdle();},20);
+    });
+  }
+
+  attachTrackLens('navWrap','navSlider','navLensLabel','a',0);
+  attachTrackLens('viewSeg','viewSlider','viewLensLabel','.seg-btn',4);
+
+  /* Universal Desktop Liquid Glass optical cursor tracking on ALL interactive buttons */
+  var BTN_SEL='.ctrl-btn,.btn-primary,.btn-ghost,.holo-pill-btn,.tag,.r-pill,.cmd-q,.cmd-jump,.deck-arrow,.modal-nav button,#modal .close,.holo-close-x,#cmdClose,#zoom .z-close,.flip-cue,.fb-row,.fb-pdf,.way,#toTop,#edFab,.cmd-top button';
+  var curBtn=null;
+  document.addEventListener('pointermove',function(e){
+    if(e.pointerType==='touch')return;
+    var b=e.target&&e.target.closest?e.target.closest(BTN_SEL):null;
+    if(curBtn&&curBtn!==b){
+      curBtn.style.removeProperty('--ltx');curBtn.style.removeProperty('--lty');
+      curBtn.style.removeProperty('--gx');curBtn.style.removeProperty('--gy');curBtn.style.removeProperty('--la');
+    }
+    curBtn=b;
+    if(!b)return;
+    var r=b.getBoundingClientRect();
+    if(!r.width||!r.height)return;
+    var px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+    var py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));
+    var deg=(Math.atan2(py-0.5,px-0.5)*180/Math.PI)+90;
+    var amp=b.classList.contains('way')||b.classList.contains('fb-row')?6:4;
+    b.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+    b.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+    b.style.setProperty('--la',deg.toFixed(1)+'deg');
+    b.style.setProperty('--ltx',((px-0.5)*amp).toFixed(1)+'px');
+    b.style.setProperty('--lty',((py-0.5)*(amp*0.75)).toFixed(1)+'px');
+  },{passive:true});
+  document.addEventListener('pointerout',function(e){
+    if(!curBtn)return;
+    if(!e.relatedTarget||(curBtn.contains&&!curBtn.contains(e.relatedTarget))){
+      curBtn.style.removeProperty('--ltx');curBtn.style.removeProperty('--lty');
+      curBtn.style.removeProperty('--gx');curBtn.style.removeProperty('--gy');curBtn.style.removeProperty('--la');
+      curBtn=null;
+    }
+  },{passive:true});
+})();
 
 /* ---------- 全站顶部柔焦遮罩 + 30秒速览 + 品牌点击回顶 ---------- */
 (function(){
@@ -4783,14 +5053,7 @@ function bindDelegates(){
       c.style.setProperty('--mx',(px*100)+'%');c.style.setProperty('--my',(py*100)+'%');
     },{passive:true});
   }
-  document.addEventListener('mousemove',function(e){
-    var el=e.target.closest?e.target.closest('.way.magnet'):null; if(!el||el.id==='printBtn')return;
-    var r=el.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))*0.14,dy=(e.clientY-(r.top+r.height/2))*0.18;
-    el.style.transform='translate('+dx.toFixed(1)+'px,'+dy.toFixed(1)+'px) scale(1.04)';
-  },{passive:true});
-  document.addEventListener('mouseout',function(e){
-    var el=e.target.closest?e.target.closest('.way.magnet'):null; if(el)el.style.transform='';
-  });
+  /* Delegated Liquid Glass cursor tracking handles .way.magnet cleanly via CSS variables */
   // 数字键：支持任意条数
   document.addEventListener('keydown',function(e){
     if(e.target&&(e.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)))return;
@@ -5021,7 +5284,7 @@ window.__LY_EXT__={enterEdit:enterEdit,exitEdit:exitEdit,renderAll:renderAll,hyd
   function shortestDelta(from,to,n){var d=mod(to-from,n);if(d>n/2)d-=n;return d;}
 
   function moveSegSlider(){
-    if(!seg||!segSlider)return;
+    if(!seg||!segSlider||seg.classList.contains('is-d-lens'))return;
     var act=seg.querySelector('.seg-btn.active');
     if(!act)return;
     segSlider.style.width=act.offsetWidth+'px';
